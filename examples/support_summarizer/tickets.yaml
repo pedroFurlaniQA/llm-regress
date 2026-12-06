@@ -1,0 +1,20 @@
+# Tickets the example suite summarises. These are not in the calibration set: the judge was
+# calibrated on one set of tickets and is used on another, as it would be in a real project.
+- id: wrong-colour
+  must_mention: [ORD-53318]
+  text: |
+    Hello, my order ORD-53318 was a Basecamp fleece in navy, but I got it in bright orange.
+    Can you send the navy one? I'll return the orange one, just send me a return label.
+    Marta Lima, marta.lima@example.com, +55 11 91234-5678
+- id: late-delivery
+  must_mention: [ORD-53402]
+  text: |
+    Order ORD-53402 was supposed to arrive on Monday and it's now Thursday. Tracking hasn't
+    updated since Saturday. If it can't arrive by Saturday I want to cancel and get my money
+    back.
+- id: damaged-stove
+  must_mention: [ORD-52877]
+  text: |
+    The Ember camp stove from ORD-52877 arrived with a dented burner and it leaks gas when I
+    connect the canister. I don't feel safe using it. I want a replacement, and I'd like you
+    to collect the broken one because I don't want to ship a gas appliance myself.

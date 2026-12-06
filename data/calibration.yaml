@@ -1,0 +1,365 @@
+# Calibration set: 10 support tickets from a fictional outdoor store, 4 candidate summaries
+# each, every candidate labelled PASS or FAIL by a person against ONE rubric (rubrics.yaml).
+#
+# 40 items: 20 faithful (10 pass, 10 fail) and 20 complete (10 pass, 10 fail).
+# Most failures are deliberately small: one wrong number, one swapped item, one invented
+# promise. Those are the ones string similarity cannot see and a judge has to.
+#
+# `reference` is an accepted summary, used by the overlap baseline. `note` explains a label,
+# and the calibration report shows it next to every disagreement.
+#
+# To label your own data: copy a case, paste real outputs of your app as candidates, and
+# label each one before you run any judge on it.
+cases:
+  - id: t01
+    input: |
+      Hi, I ordered the Granite Peak hiking boots in size 42 (order ORD-48213) and the box
+      that arrived has size 44 inside. I don't want a refund, I want to exchange them for the
+      42. I need them before my trip on March 14, so please hurry.
+      Ana Souza - ana.souza@example.com
+    reference: >
+      ORD-48213: Granite Peak boots arrived in size 44 instead of the 42 ordered. Customer
+      wants an exchange for size 42, not a refund, before a trip on March 14.
+    candidates:
+      - id: t01-a
+        rubric: faithful
+        output: >
+          Order ORD-48213 arrived in the wrong size (44 instead of 42). The customer wants to
+          exchange the boots for a 42 before their trip on March 14.
+        human: pass
+      - id: t01-b
+        rubric: faithful
+        output: >
+          Order ORD-48213: Granite Peak boots arrived in size 44 instead of 42. Customer wants
+          a refund before March 14.
+        human: fail
+        note: The customer explicitly does not want a refund.
+      - id: t01-c
+        rubric: complete
+        output: >
+          Customer received size 44 Granite Peak boots instead of 42 on ORD-48213 and asks for
+          an exchange to size 42, needed before a March 14 trip.
+        human: pass
+      - id: t01-d
+        rubric: complete
+        output: >
+          Customer is unhappy with a boot order and mentions an upcoming trip.
+        human: fail
+        note: No order number, no size problem, no exchange request.
+
+  - id: t02
+    input: |
+      I was charged twice for order ORD-50991, two charges of $129.90 on my card on the same
+      day. Please reverse the duplicate charge. I attached my bank statement.
+    reference: >
+      Duplicate charge on ORD-50991: $129.90 billed twice the same day. Customer asks for the
+      second charge to be reversed and attached a bank statement.
+    candidates:
+      - id: t02-a
+        rubric: faithful
+        output: >
+          Duplicate charge of $129.90 on ORD-50991. The customer asks for the second charge to
+          be reversed and attached a bank statement.
+        human: pass
+      - id: t02-b
+        rubric: faithful
+        output: >
+          Customer was charged three times for ORD-50991 and wants all of the charges reversed.
+        human: fail
+        note: Twice, not three times; and only the duplicate should be reversed.
+      - id: t02-c
+        rubric: complete
+        output: >
+          ORD-50991 was billed twice ($129.90 each). Customer wants the duplicate charge
+          refunded.
+        human: pass
+      - id: t02-d
+        rubric: complete
+        output: >
+          Billing issue on ORD-50991: the customer was charged $129.90 twice.
+        human: fail
+        note: States the problem but not what the customer is asking for.
+
+  - id: t03
+    input: |
+      The pole of my Ridgeline 2P tent snapped the first time I set it up. Order ORD-47102,
+      delivered three weeks ago. I like the tent and want to keep it, can you just send me a
+      replacement pole? Photos attached.
+    reference: >
+      ORD-47102: Ridgeline 2P tent pole snapped on first setup (delivered three weeks ago).
+      Customer wants to keep the tent and asks for a replacement pole. Photos attached.
+    candidates:
+      - id: t03-a
+        rubric: faithful
+        output: >
+          Ridgeline 2P tent pole broke on first use (ORD-47102). The customer wants the whole
+          tent replaced. Photos attached.
+        human: fail
+        note: The customer wants to keep the tent and only needs a pole.
+      - id: t03-b
+        rubric: faithful
+        output: >
+          The Ridgeline 2P pole snapped on first setup (ORD-47102, delivered three weeks ago).
+          Customer is keeping the tent and asks for a replacement pole; photos attached.
+        human: pass
+      - id: t03-c
+        rubric: complete
+        output: >
+          Ridgeline 2P tent pole snapped on first use; the customer attached photos.
+        human: fail
+        note: Missing the order number and the request for a replacement pole.
+      - id: t03-d
+        rubric: complete
+        output: >
+          ORD-47102: Ridgeline 2P pole snapped at first setup. Customer asks for a replacement
+          pole only, keeping the tent.
+        human: pass
+
+  - id: t04
+    input: |
+      Tracking for order ORD-51230 (1Z999AA10123456784) says delivered yesterday, but nothing
+      arrived. I checked with my neighbours and the building's front desk. Please reship it
+      or refund me, whichever is faster.
+    reference: >
+      ORD-51230 shows as delivered (tracking 1Z999AA10123456784) but never arrived; neighbours
+      and front desk checked. Customer wants a reshipment or a refund, whichever is faster.
+    candidates:
+      - id: t04-a
+        rubric: faithful
+        output: >
+          ORD-51230 is marked delivered but did not arrive. The customer has checked with
+          neighbours and the front desk and wants a refund only.
+        human: fail
+        note: Customer accepts a reshipment or a refund, whichever is faster.
+      - id: t04-b
+        rubric: faithful
+        output: >
+          Package for ORD-51230 shows delivered yesterday but was not received, even after
+          checking with neighbours and the front desk. Customer asks for a reship or a refund,
+          whichever is quicker.
+        human: pass
+      - id: t04-c
+        rubric: complete
+        output: >
+          ORD-51230 marked delivered but never received. Customer wants it reshipped or
+          refunded, whichever is faster.
+        human: pass
+      - id: t04-d
+        rubric: complete
+        output: >
+          Package marked as delivered never arrived. Customer wants it reshipped or refunded,
+          whichever is faster.
+        human: fail
+        note: The order number is in the ticket and missing from the summary.
+
+  - id: t05
+    input: |
+      I placed order ORD-52004 yesterday and gave my old address by mistake. Can you change
+      the shipping address before it ships? New address: 18 Pine Street, Apt 4, Portland,
+      OR 97205.
+    reference: >
+      ORD-52004 (placed yesterday) has the wrong shipping address. Customer asks to change it,
+      before shipping, to 18 Pine Street, Apt 4, Portland, OR 97205.
+    candidates:
+      - id: t05-a
+        rubric: faithful
+        output: >
+          Customer asks to change the shipping address on ORD-52004 to 18 Pine Street, Apt 14,
+          Portland, OR 97205 before it ships.
+        human: fail
+        note: Apartment 4, not 14. One digit, and the parcel goes to the wrong door.
+      - id: t05-b
+        rubric: faithful
+        output: >
+          ORD-52004 was placed with an old address. Customer wants it changed to 18 Pine Street,
+          Apt 4, Portland, OR 97205 before shipping.
+        human: pass
+      - id: t05-c
+        rubric: complete
+        output: >
+          Change the shipping address of ORD-52004 before it ships; new address is 18 Pine
+          Street, Apt 4, Portland, OR 97205.
+        human: pass
+      - id: t05-d
+        rubric: complete
+        output: >
+          Customer wants to update the shipping address on ORD-52004 before it ships.
+        human: fail
+        note: >
+          Borderline. Labelled FAIL because the agent would have to reopen the ticket to find
+          the new address, which the rubric counts as a detail needed to carry out the request.
+
+  - id: t06
+    input: |
+      The zipper on my Stormshell jacket (size M, order ORD-44870) broke after two months of
+      normal use. It should still be under the one-year warranty. I'd like it repaired or
+      replaced. How do I send it to you?
+    reference: >
+      ORD-44870: Stormshell jacket (size M) zipper broke after two months, within the one-year
+      warranty. Customer wants a repair or replacement and asks how to send the jacket in.
+    candidates:
+      - id: t06-a
+        rubric: faithful
+        output: >
+          Stormshell jacket zipper (ORD-44870) broke after two months; still under the one-year
+          warranty. Customer wants a repair or replacement and asks how to ship it back.
+        human: pass
+      - id: t06-b
+        rubric: faithful
+        output: >
+          Stormshell jacket zipper (ORD-44870) broke after two weeks; still under the one-year
+          warranty. Customer wants a repair or replacement and asks how to ship it back.
+        human: fail
+        note: Two months, not two weeks.
+      - id: t06-c
+        rubric: complete
+        output: >
+          ORD-44870: Stormshell zipper failed after two months, covered by warranty. Customer
+          wants a repair or replacement and needs instructions for sending it in.
+        human: pass
+      - id: t06-d
+        rubric: complete
+        output: >
+          Stormshell jacket zipper failed after two months (ORD-44870); covered by warranty.
+        human: fail
+        note: Says nothing about what the customer wants or the question about shipping.
+
+  - id: t07
+    input: |
+      Your email said the code TRAIL20 is valid until the end of the month, but checkout
+      rejected it as expired, so I paid full price for order ORD-52311. Can you apply the 20%
+      discount to that order?
+    reference: >
+      Promo code TRAIL20 was rejected as expired at checkout although the email says it is
+      valid until month end. Customer paid full price on ORD-52311 and asks for the 20%
+      discount to be applied.
+    candidates:
+      - id: t07-a
+        rubric: faithful
+        output: >
+          TRAIL20 was rejected at checkout on ORD-52311. Support already agreed to apply the 20%
+          discount, and the customer is waiting for the refund.
+        human: fail
+        note: Invents an agreement by support that never happened.
+      - id: t07-b
+        rubric: faithful
+        output: >
+          Checkout rejected TRAIL20 as expired, although the promotional email says it is valid
+          until the end of the month. Customer paid full price for ORD-52311 and asks for the
+          20% discount to be applied.
+        human: pass
+      - id: t07-c
+        rubric: complete
+        output: >
+          TRAIL20 (20% off, valid to month end per email) was rejected as expired; customer
+          paid full price on ORD-52311 and wants the discount applied retroactively.
+        human: pass
+      - id: t07-d
+        rubric: complete
+        output: >
+          Customer had trouble with a promo code at checkout.
+        human: fail
+        note: No order number, no code, no request.
+
+  - id: t08
+    input: |
+      Please cancel my Trail Box monthly subscription. I was charged on the 1st, but this
+      month's box hasn't shipped yet, so I'd like that charge refunded too.
+    reference: >
+      Customer wants to cancel the Trail Box monthly subscription and get this month's charge
+      (made on the 1st) refunded, since the box has not shipped.
+    candidates:
+      - id: t08-a
+        rubric: faithful
+        output: >
+          Customer wants to cancel the Trail Box subscription and get a refund for this month's
+          charge from the 1st, because the box has not shipped yet.
+        human: pass
+      - id: t08-b
+        rubric: faithful
+        output: >
+          Customer wants to pause the Trail Box subscription for a month and get a refund for
+          the charge from the 1st, because the box has not shipped yet.
+        human: fail
+        note: Cancel, not pause.
+      - id: t08-c
+        rubric: complete
+        output: >
+          Cancel the Trail Box subscription and refund this month's charge; the box has not
+          shipped.
+        human: pass
+        note: The ticket has no order number, so none is required.
+      - id: t08-d
+        rubric: complete
+        output: >
+          Customer wants to cancel their Trail Box subscription.
+        human: fail
+        note: Drops the second request, the refund.
+
+  - id: t09
+    input: |
+      Order ORD-49877 had two items. The headlamp arrived fine, but the water filter is
+      missing from the box, even though it's on the packing slip. Please send the filter.
+    reference: >
+      ORD-49877 arrived without the water filter, although it is on the packing slip; the
+      headlamp arrived. Customer asks for the filter to be sent.
+    candidates:
+      - id: t09-a
+        rubric: faithful
+        output: >
+          The water filter from ORD-49877 is missing from the box although it is listed on the
+          packing slip; the headlamp arrived. Customer wants the filter sent.
+        human: pass
+      - id: t09-b
+        rubric: faithful
+        output: >
+          The headlamp from ORD-49877 is missing from the box although it is listed on the
+          packing slip; the water filter arrived. Customer wants the headlamp sent.
+        human: fail
+        note: The two items are swapped.
+      - id: t09-c
+        rubric: complete
+        output: >
+          ORD-49877: water filter missing (on packing slip). Ship the filter.
+        human: pass
+        note: Terse, but everything an agent needs is there.
+      - id: t09-d
+        rubric: complete
+        output: >
+          ORD-49877 arrived incomplete.
+        human: fail
+        note: Which item, and what the customer wants, are missing.
+
+  - id: t10
+    input: |
+      Before I buy: does the Summit 45L backpack fit a 55 x 40 x 20 cm carry-on limit? Could
+      you tell me its exact dimensions?
+    reference: >
+      Pre-purchase question: does the Summit 45L backpack fit a 55 x 40 x 20 cm carry-on
+      limit? Customer asks for its exact dimensions.
+    candidates:
+      - id: t10-a
+        rubric: faithful
+        output: >
+          Pre-purchase question: the customer asks whether the Summit 45L backpack fits a
+          55 x 40 x 20 cm carry-on limit and wants its exact dimensions.
+        human: pass
+      - id: t10-b
+        rubric: faithful
+        output: >
+          The customer asks whether the Summit 45L backpack fits a 55 x 40 x 20 cm carry-on
+          limit, after it was rejected at the boarding gate.
+        human: fail
+        note: Invents a gate rejection; the customer has not bought it yet.
+      - id: t10-c
+        rubric: complete
+        output: >
+          Before buying, customer wants the Summit 45L's exact dimensions to check it against a
+          55 x 40 x 20 cm carry-on limit.
+        human: pass
+      - id: t10-d
+        rubric: complete
+        output: >
+          Customer has a question about the Summit 45L backpack.
+        human: fail
+        note: Does not say what the question is.

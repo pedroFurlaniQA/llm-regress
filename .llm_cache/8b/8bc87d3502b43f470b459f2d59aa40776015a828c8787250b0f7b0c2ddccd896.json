@@ -1,0 +1,14 @@
+{
+  "model": "gemini/gemma-4-31b-it",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a strict evaluator in a software test suite. You judge one OUTPUT against one rubric and nothing else: ignore style and length unless the rubric mentions them.\n\nThink about the specific evidence first, then decide. When the OUTPUT states something the INPUT does not support, quote it in your reasoning.\n\nAnswer with a single JSON object and nothing else:\n{\"reasoning\": \"<two or three sentences citing the evidence>\", \"verdict\": \"PASS\" or \"FAIL\"}"
+    },
+    {
+      "role": "user",
+      "content": "RUBRIC: faithful\n\nCRITERIA: The OUTPUT summarises the support ticket in INPUT. Judge only factual faithfulness: every order number, product, amount, date, quantity and customer request in the OUTPUT must match the INPUT.\n\nPASS ONLY WHEN: Nothing in the OUTPUT contradicts the INPUT, and the OUTPUT adds no fact, promise or request that the INPUT does not contain. Leaving details out is fine for this rubric.\n\nINPUT:\n<<<\nThe Ember camp stove from ORD-52877 arrived with a dented burner and it leaks gas when I\nconnect the canister. I don't feel safe using it. I want a replacement, and I'd like you\nto collect the broken one because I don't want to ship a gas appliance myself.\n\n>>>\n\nOUTPUT:\n<<<\nOrder ORD-52877: The Ember camp stove arrived with a dented burner and leaks gas when the canister is connected, posing a safety risk. The customer requests a replacement and asks for the faulty unit to be collected, as they are unwilling to ship a gas appliance themselves.\n>>>"
+    }
+  ],
+  "text": "{\"reasoning\": \"The OUTPUT accurately reflects all details from the INPUT, including the order number (ORD-52877), the product (Ember camp stove), the specific defects, and the customer's requests for a replacement and collection.\", \"verdict\": \"PASS\"}"
+}

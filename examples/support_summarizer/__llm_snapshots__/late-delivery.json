@@ -1,0 +1,4 @@
+{
+  "input": "Order ORD-53402 was supposed to arrive on Monday and it's now Thursday. Tracking hasn't\nupdated since Saturday. If it can't arrive by Saturday I want to cancel and get my money\nback.\n",
+  "output": "Order ORD-53402 is delayed; it was due Monday, but tracking has not updated since Saturday. The customer requests to cancel the order and receive a refund if the package cannot arrive by this Saturday."
+}

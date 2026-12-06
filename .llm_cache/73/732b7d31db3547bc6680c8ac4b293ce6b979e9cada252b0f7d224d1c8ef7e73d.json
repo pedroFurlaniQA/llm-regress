@@ -1,0 +1,10 @@
+{
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarise this customer support ticket for a support agent in at most 60 words.\nInclude the order number if there is one, the problem, and every request the customer makes,\nwith any detail needed to carry it out. Do not include the customer's name, email or phone\nnumber. Do not promise anything on behalf of the store.\n\nTicket:\nOrder ORD-53402 was supposed to arrive on Monday and it's now Thursday. Tracking hasn't\nupdated since Saturday. If it can't arrive by Saturday I want to cancel and get my money\nback."
+    }
+  ],
+  "text": "Order ORD-53402 is delayed; it was due Monday, but tracking has not updated since Saturday. The customer requests to cancel the order and receive a refund if the package cannot arrive by this Saturday."
+}

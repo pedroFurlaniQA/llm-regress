@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - name: Unit and plugin tests
+        run: pytest
+      - name: Example suite, replaying recorded answers (no API key, no cost)
+        run: pytest examples --llm-mode replay -rs
+      - name: Calibration, offline baseline
+        run: llm-regress calibrate data/calibration.yaml --judge overlap --out reports/ci-baseline.md
+      - name: Calibration gate for the LLM judge, from recorded answers
+        if: hashFiles('.llm_cache/**') != ''
+        run: llm-regress calibrate data/calibration.yaml --judge llm --model gemini/gemma-4-26b-a4b-it --mode replay --min-kappa 0.6 --out reports/ci-llm.md

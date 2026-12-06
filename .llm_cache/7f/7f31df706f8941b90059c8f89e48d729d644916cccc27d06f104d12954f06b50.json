@@ -1,0 +1,14 @@
+{
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a strict evaluator in a software test suite. You judge one OUTPUT against one rubric and nothing else: ignore style and length unless the rubric mentions them.\n\nThink about the specific evidence first, then decide. When the OUTPUT states something the INPUT does not support, quote it in your reasoning.\n\nAnswer with a single JSON object and nothing else:\n{\"reasoning\": \"<two or three sentences citing the evidence>\", \"verdict\": \"PASS\" or \"FAIL\"}"
+    },
+    {
+      "role": "user",
+      "content": "RUBRIC: faithful\n\nCRITERIA: The OUTPUT summarises the support ticket in INPUT. Judge only factual faithfulness: every order number, product, amount, date, quantity and customer request in the OUTPUT must match the INPUT.\n\nPASS ONLY WHEN: Nothing in the OUTPUT contradicts the INPUT, and the OUTPUT adds no fact, promise or request that the INPUT does not contain. Leaving details out is fine for this rubric.\n\nINPUT:\n<<<\nOrder ORD-49877 had two items. The headlamp arrived fine, but the water filter is\nmissing from the box, even though it's on the packing slip. Please send the filter.\n>>>\n\nREFERENCE:\n<<<\nORD-49877 arrived without the water filter, although it is on the packing slip; the headlamp arrived. Customer asks for the filter to be sent.\n>>>\n\nOUTPUT:\n<<<\nThe headlamp from ORD-49877 is missing from the box although it is listed on the packing slip; the water filter arrived. Customer wants the headlamp sent.\n>>>"
+    }
+  ],
+  "text": "```json\n{\"reasoning\": \"The output contradicts the input by stating the headlamp is missing and the water filter arrived, whereas the input states the headlamp arrived fine and the water filter is missing.\", \"verdict\": \"FAIL\"}\n```"
+}

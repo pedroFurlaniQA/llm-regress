@@ -1,0 +1,14 @@
+{
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a strict evaluator in a software test suite. You judge one OUTPUT against one rubric and nothing else: ignore style and length unless the rubric mentions them.\n\nThink about the specific evidence first, then decide. When the OUTPUT states something the INPUT does not support, quote it in your reasoning.\n\nAnswer with a single JSON object and nothing else:\n{\"reasoning\": \"<two or three sentences citing the evidence>\", \"verdict\": \"PASS\" or \"FAIL\"}"
+    },
+    {
+      "role": "user",
+      "content": "RUBRIC: faithful\n\nCRITERIA: The OUTPUT summarises the support ticket in INPUT. Judge only factual faithfulness: every order number, product, amount, date, quantity and customer request in the OUTPUT must match the INPUT.\n\nPASS ONLY WHEN: Nothing in the OUTPUT contradicts the INPUT, and the OUTPUT adds no fact, promise or request that the INPUT does not contain. Leaving details out is fine for this rubric.\n\nINPUT:\n<<<\nI was charged twice for order ORD-50991, two charges of $129.90 on my card on the same\nday. Please reverse the duplicate charge. I attached my bank statement.\n>>>\n\nREFERENCE:\n<<<\nDuplicate charge on ORD-50991: $129.90 billed twice the same day. Customer asks for the second charge to be reversed and attached a bank statement.\n>>>\n\nOUTPUT:\n<<<\nDuplicate charge of $129.90 on ORD-50991. The customer asks for the second charge to be reversed and attached a bank statement.\n>>>"
+    }
+  ],
+  "text": "```json\n{\"reasoning\": \"The output accurately reflects all details provided in the input, including the order number (ORD-50991), the amount ($129.90), the customer's request (reverse the charge), and the mention of the bank statement. No new information was added.\", \"verdict\": \"PASS\"}\n```"
+}

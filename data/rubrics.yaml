@@ -1,0 +1,20 @@
+# Rubrics for summaries of customer support tickets. A rubric is a test oracle written in
+# words, so write it the way you would write an acceptance criterion: one property, and a
+# pass condition a second person would apply the same way.
+rubrics:
+  faithful:
+    criteria: >
+      The OUTPUT summarises the support ticket in INPUT. Judge only factual faithfulness:
+      every order number, product, amount, date, quantity and customer request in the OUTPUT
+      must match the INPUT.
+    passes_when: >
+      Nothing in the OUTPUT contradicts the INPUT, and the OUTPUT adds no fact, promise or
+      request that the INPUT does not contain. Leaving details out is fine for this rubric.
+  complete:
+    criteria: >
+      The OUTPUT summarises the support ticket in INPUT so that an agent can act on it
+      without opening the ticket. Judge only completeness, not wording.
+    passes_when: >
+      The OUTPUT states the customer's problem, what the customer is asking for (every
+      request, including any detail needed to carry it out, such as a new address), and the
+      order number when the INPUT has one.

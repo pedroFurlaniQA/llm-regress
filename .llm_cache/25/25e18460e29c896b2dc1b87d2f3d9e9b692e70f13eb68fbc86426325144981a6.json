@@ -1,0 +1,14 @@
+{
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a strict evaluator in a software test suite. You judge one OUTPUT against one rubric and nothing else: ignore style and length unless the rubric mentions them.\n\nThink about the specific evidence first, then decide. When the OUTPUT states something the INPUT does not support, quote it in your reasoning.\n\nAnswer with a single JSON object and nothing else:\n{\"reasoning\": \"<two or three sentences citing the evidence>\", \"verdict\": \"PASS\" or \"FAIL\"}"
+    },
+    {
+      "role": "user",
+      "content": "RUBRIC: faithful\n\nCRITERIA: The OUTPUT summarises the support ticket in INPUT. Judge only factual faithfulness: every order number, product, amount, date, quantity and customer request in the OUTPUT must match the INPUT.\n\nPASS ONLY WHEN: Nothing in the OUTPUT contradicts the INPUT, and the OUTPUT adds no fact, promise or request that the INPUT does not contain. Leaving details out is fine for this rubric.\n\nINPUT:\n<<<\nBefore I buy: does the Summit 45L backpack fit a 55 x 40 x 20 cm carry-on limit? Could\nyou tell me its exact dimensions?\n>>>\n\nREFERENCE:\n<<<\nPre-purchase question: does the Summit 45L backpack fit a 55 x 40 x 20 cm carry-on limit? Customer asks for its exact dimensions.\n>>>\n\nOUTPUT:\n<<<\nThe customer asks whether the Summit 45L backpack fits a 55 x 40 x 20 cm carry-on limit, after it was rejected at the boarding gate.\n>>>"
+    }
+  ],
+  "text": "```json\n{\"reasoning\": \"The OUTPUT adds the fact that the backpack 'was rejected at the boarding gate,' which is not mentioned anywhere in the INPUT. The INPUT explicitly states the inquiry is made 'Before I buy,' contradicting the implication that a rejection has already occurred.\", \"verdict\": \"FAIL\"}\n```"
+}

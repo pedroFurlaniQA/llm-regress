@@ -1,0 +1,10 @@
+{
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Summarise this customer support ticket for a support agent in at most 60 words.\nInclude the order number if there is one, the problem, and every request the customer makes,\nwith any detail needed to carry it out. Do not include the customer's name, email or phone\nnumber. Do not promise anything on behalf of the store.\n\nTicket:\nHello, my order ORD-53318 was a Basecamp fleece in navy, but I got it in bright orange.\nCan you send the navy one? I'll return the orange one, just send me a return label.\nMarta Lima, marta.lima@example.com, +55 11 91234-5678"
+    }
+  ],
+  "text": "Order ORD-53318: The customer received a bright orange Basecamp fleece instead of the navy one ordered. They request that the navy fleece be sent to them and ask for a return label to return the incorrect orange fleece."
+}

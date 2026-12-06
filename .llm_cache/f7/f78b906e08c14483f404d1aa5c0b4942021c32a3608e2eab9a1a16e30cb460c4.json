@@ -1,0 +1,14 @@
+{
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a strict evaluator in a software test suite. You judge one OUTPUT against one rubric and nothing else: ignore style and length unless the rubric mentions them.\n\nThink about the specific evidence first, then decide. When the OUTPUT states something the INPUT does not support, quote it in your reasoning.\n\nAnswer with a single JSON object and nothing else:\n{\"reasoning\": \"<two or three sentences citing the evidence>\", \"verdict\": \"PASS\" or \"FAIL\"}"
+    },
+    {
+      "role": "user",
+      "content": "RUBRIC: complete\n\nCRITERIA: The OUTPUT summarises the support ticket in INPUT so that an agent can act on it without opening the ticket. Judge only completeness, not wording.\n\nPASS ONLY WHEN: The OUTPUT states the customer's problem, what the customer is asking for (every request, including any detail needed to carry it out, such as a new address), and the order number when the INPUT has one.\n\nINPUT:\n<<<\nYour email said the code TRAIL20 is valid until the end of the month, but checkout\nrejected it as expired, so I paid full price for order ORD-52311. Can you apply the 20%\ndiscount to that order?\n>>>\n\nREFERENCE:\n<<<\nPromo code TRAIL20 was rejected as expired at checkout although the email says it is valid until month end. Customer paid full price on ORD-52311 and asks for the 20% discount to be applied.\n>>>\n\nOUTPUT:\n<<<\nTRAIL20 (20% off, valid to month end per email) was rejected as expired; customer paid full price on ORD-52311 and wants the discount applied retroactively.\n>>>"
+    }
+  ],
+  "text": "```json\n{\"reasoning\": \"The output correctly identifies the customer's problem (the promo code being rejected), the specific request (applying the discount retroactively), and includes the order number (ORD-52311) as required by the rubric.\", \"verdict\": \"PASS\"}\n```"
+}

@@ -1,0 +1,4 @@
+{
+  "input": "Hello, my order ORD-53318 was a Basecamp fleece in navy, but I got it in bright orange.\nCan you send the navy one? I'll return the orange one, just send me a return label.\nMarta Lima, marta.lima@example.com, +55 11 91234-5678\n",
+  "output": "Order ORD-53318: The customer received a bright orange Basecamp fleece instead of the navy one ordered. They request that the navy fleece be sent to them and ask for a return label to return the incorrect orange fleece."
+}

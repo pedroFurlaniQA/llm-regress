@@ -1,0 +1,4 @@
+{
+  "input": "The Ember camp stove from ORD-52877 arrived with a dented burner and it leaks gas when I\nconnect the canister. I don't feel safe using it. I want a replacement, and I'd like you\nto collect the broken one because I don't want to ship a gas appliance myself.\n",
+  "output": "Order ORD-52877: The Ember camp stove arrived with a dented burner and leaks gas when the canister is connected, posing a safety risk. The customer requests a replacement and asks for the faulty unit to be collected, as they are unwilling to ship a gas appliance themselves."
+}

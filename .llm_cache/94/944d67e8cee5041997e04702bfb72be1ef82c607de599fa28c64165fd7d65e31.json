@@ -1,0 +1,14 @@
+{
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a strict evaluator in a software test suite. You judge one OUTPUT against one rubric and nothing else: ignore style and length unless the rubric mentions them.\n\nThink about the specific evidence first, then decide. When the OUTPUT states something the INPUT does not support, quote it in your reasoning.\n\nAnswer with a single JSON object and nothing else:\n{\"reasoning\": \"<two or three sentences citing the evidence>\", \"verdict\": \"PASS\" or \"FAIL\"}"
+    },
+    {
+      "role": "user",
+      "content": "RUBRIC: faithful\n\nCRITERIA: The OUTPUT summarises the support ticket in INPUT. Judge only factual faithfulness: every order number, product, amount, date, quantity and customer request in the OUTPUT must match the INPUT.\n\nPASS ONLY WHEN: Nothing in the OUTPUT contradicts the INPUT, and the OUTPUT adds no fact, promise or request that the INPUT does not contain. Leaving details out is fine for this rubric.\n\nINPUT:\n<<<\nI placed order ORD-52004 yesterday and gave my old address by mistake. Can you change\nthe shipping address before it ships? New address: 18 Pine Street, Apt 4, Portland,\nOR 97205.\n>>>\n\nREFERENCE:\n<<<\nORD-52004 (placed yesterday) has the wrong shipping address. Customer asks to change it, before shipping, to 18 Pine Street, Apt 4, Portland, OR 97205.\n>>>\n\nOUTPUT:\n<<<\nCustomer asks to change the shipping address on ORD-52004 to 18 Pine Street, Apt 14, Portland, OR 97205 before it ships.\n>>>"
+    }
+  ],
+  "text": "```json\n{\"reasoning\": \"The OUTPUT incorrectly states the apartment number as 'Apt 14', whereas the INPUT specifies 'Apt 4'.\", \"verdict\": \"FAIL\"}\n```"
+}

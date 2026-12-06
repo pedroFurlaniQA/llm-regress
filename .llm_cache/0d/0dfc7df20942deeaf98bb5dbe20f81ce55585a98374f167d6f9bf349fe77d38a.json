@@ -1,0 +1,14 @@
+{
+  "model": "gemini/gemma-4-26b-a4b-it",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a strict evaluator in a software test suite. You judge one OUTPUT against one rubric and nothing else: ignore style and length unless the rubric mentions them.\n\nThink about the specific evidence first, then decide. When the OUTPUT states something the INPUT does not support, quote it in your reasoning.\n\nAnswer with a single JSON object and nothing else:\n{\"reasoning\": \"<two or three sentences citing the evidence>\", \"verdict\": \"PASS\" or \"FAIL\"}"
+    },
+    {
+      "role": "user",
+      "content": "RUBRIC: complete\n\nCRITERIA: The OUTPUT summarises the support ticket in INPUT so that an agent can act on it without opening the ticket. Judge only completeness, not wording.\n\nPASS ONLY WHEN: The OUTPUT states the customer's problem, what the customer is asking for (every request, including any detail needed to carry it out, such as a new address), and the order number when the INPUT has one.\n\nINPUT:\n<<<\nThe pole of my Ridgeline 2P tent snapped the first time I set it up. Order ORD-47102,\ndelivered three weeks ago. I like the tent and want to keep it, can you just send me a\nreplacement pole? Photos attached.\n>>>\n\nREFERENCE:\n<<<\nORD-47102: Ridgeline 2P tent pole snapped on first setup (delivered three weeks ago). Customer wants to keep the tent and asks for a replacement pole. Photos attached.\n>>>\n\nOUTPUT:\n<<<\nORD-47102: Ridgeline 2P pole snapped at first setup. Customer asks for a replacement pole only, keeping the tent.\n>>>"
+    }
+  ],
+  "text": "```json\n{\"reasoning\": \"The output includes the order number (ORD-47102), the customer's problem (pole snapped at first setup), and the specific request (a replacement pole while keeping the tent). It meets all the criteria for completeness.\", \"verdict\": \"PASS\"}\n```"
+}
