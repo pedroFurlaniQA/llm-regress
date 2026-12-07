@@ -56,6 +56,8 @@ flowchart LR
 - [Repository layout](#repository-layout)
 - [Status](#status)
 - [Roadmap](#roadmap)
+- [Related projects](#related-projects)
+- [License](#license)
 
 ## Results
 
@@ -132,7 +134,8 @@ To call a model, copy `.env.example` to `.env` and add a free key from
 supports, with its model name):
 
 ```powershell
-llm-regress calibrate data/calibration.yaml                    # 31B judge vs word overlap
+llm-regress calibrate data/calibration.yaml --model gemini/gemma-4-26b-a4b-it   # the run above
+llm-regress calibrate data/calibration.yaml                    # default judge: Gemma 4 31B
 llm-regress calibrate data/calibration.yaml --samples 5        # 5 votes per item: judge stability
 pytest examples --llm-mode live                                # example suite, records answers
 pytest examples --llm-mode replay                              # replays them: no key, no cost
@@ -297,14 +300,15 @@ Verified on Windows with Python 3.12:
 |---|---|
 | `pytest` | 43 passed |
 | `ruff check` | clean |
+| GitHub Actions CI, Python 3.11 and 3.12 | passing |
 | Calibration, Gemma 4 26B-A4B on the Gemini API (live) | kappa 0.95, 20 of 20 failures caught, 1 false alarm |
 | Calibration gate from recorded answers (`--mode replay --min-kappa 0.6`) | passes with no API key |
 | Example suite, recorded live (app: Gemma 4 26B, judge: Gemma 4 31B), replayed | 11 passed, 1 skipped (no recording) |
 
 **Not verified yet:** one of the six rubric judgements in the example suite
-(`faithful-late-delivery`) was not recorded, because the free 31B judge kept answering HTTP 503
-("high demand") through all six retries; it skips in replay mode until a live run records it. For the same reason the 31B judge has not completed a
-calibration run. The CI workflow runs on the first push.
+(`faithful-late-delivery`) was not recorded, because the free 31B judge kept answering
+HTTP 503 ("high demand") through all six retries; it skips in replay mode until a live run
+records it. For the same reason the 31B judge has not completed a calibration run.
 
 ## Roadmap
 
@@ -312,8 +316,20 @@ calibration run. The CI workflow runs on the first push.
 - [x] Calibration with kappa, confidence intervals and a CI gate
 - [x] Record/replay cache, so CI needs no key
 - [x] Pacing and retries for free tiers, with resume from the cache
+- [x] Example suite recorded live and replayed in CI
 - [ ] Calibrate the 31B judge and compare it with the 26B
 - [ ] Judge stability: `--samples 5` and the share of unanimous votes
 - [ ] Real outputs of the example app, labelled by two people, with inter-annotator agreement
-- [x] Example suite recorded live and replayed in CI
 - [ ] Publish to PyPI
+
+## Related projects
+
+Three projects on measuring LLM systems instead of trusting them:
+
+- **llm-regress** (this repository): regression tests for LLM apps, with a judge calibrated against human labels.
+- [agent-redteam](https://github.com/pedroFurlaniQA/agent-redteam): prompt-injection red teaming for a tool-using agent, each defense layer measured on a compromised model and on Gemma 4.
+- [finetune-vs-prompt](https://github.com/pedroFurlaniQA/finetune-vs-prompt): when fine-tuning a small model beats prompting a large one, measured on Banking77 with a learning curve.
+
+## License
+
+MIT. Gemma 4 is used through the Gemini API under its terms of use.
